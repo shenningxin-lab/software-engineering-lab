@@ -1,0 +1,3156 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "吃了吗 · 外卖点餐与配送系统",
+    "version": "5.9",
+    "description": "34 个业务接口。金额为元，无包装费。SQLite 单体后端，模拟支付和退款。 顾客只填写文字地址；演示版暂不做距离校验，订单内部保存店铺坐标快照。"
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/auth/register": {
+      "post": {
+        "tags": [
+          "认证"
+        ],
+        "summary": "顾客注册",
+        "operationId": "post_auth_register",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "tags": [
+          "认证"
+        ],
+        "summary": "统一登录",
+        "operationId": "post_auth_login",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me": {
+      "get": {
+        "tags": [
+          "认证"
+        ],
+        "summary": "当前用户",
+        "operationId": "get_me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me/password": {
+      "patch": {
+        "tags": [
+          "认证"
+        ],
+        "summary": "修改密码",
+        "operationId": "patch_me_password",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "成功"
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasswordChange"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/users": {
+      "get": {
+        "tags": [
+          "账号"
+        ],
+        "summary": "管理员查询账号",
+        "operationId": "get_users",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "role",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/Role"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ENABLED",
+                "DISABLED"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserPage"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "账号"
+        ],
+        "summary": "管理员创建账号",
+        "operationId": "post_users",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserCreate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/users/{userId}": {
+      "patch": {
+        "tags": [
+          "账号"
+        ],
+        "summary": "启停账号或重置密码",
+        "operationId": "patch_users_userId",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserPatch"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shops": {
+      "get": {
+        "tags": [
+          "店铺"
+        ],
+        "summary": "店铺列表",
+        "operationId": "get_shops",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "includeClosed",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopPage"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shops/{shopId}": {
+      "get": {
+        "tags": [
+          "店铺"
+        ],
+        "summary": "店铺详情",
+        "operationId": "get_shops_shopId",
+        "parameters": [
+          {
+            "name": "shopId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Shop"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "店铺"
+        ],
+        "summary": "修改本店设置",
+        "operationId": "patch_shops_shopId",
+        "parameters": [
+          {
+            "name": "shopId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Shop"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShopPatch"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shops/{shopId}/dishes": {
+      "get": {
+        "tags": [
+          "菜品"
+        ],
+        "summary": "菜品列表",
+        "operationId": "get_shops_shopId_dishes",
+        "parameters": [
+          {
+            "name": "shopId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "onSale",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DishPage"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "菜品"
+        ],
+        "summary": "新增菜品",
+        "operationId": "post_shops_shopId_dishes",
+        "parameters": [
+          {
+            "name": "shopId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dish"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DishCreate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shops/{shopId}/dishes/{dishId}": {
+      "patch": {
+        "tags": [
+          "菜品"
+        ],
+        "summary": "修改菜品；包含 stockDelta 时必须提供幂等键",
+        "operationId": "patch_shops_shopId_dishes_dishId",
+        "parameters": [
+          {
+            "name": "shopId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "dishId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "请求体包含 stockDelta 时必填"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dish"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DishPatch"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me/cart": {
+      "get": {
+        "tags": [
+          "购物车"
+        ],
+        "summary": "查看购物车",
+        "operationId": "get_me_cart",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CartItem"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "购物车"
+        ],
+        "summary": "整体替换，空数组清空",
+        "operationId": "put_me_cart",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CartItem"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CartReplace"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orders/quote": {
+      "post": {
+        "tags": [
+          "订单"
+        ],
+        "summary": "预览结算，报价有效 5 分钟，不预留库存",
+        "operationId": "post_orders_quote",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quote"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuoteRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orders": {
+      "post": {
+        "tags": [
+          "订单"
+        ],
+        "summary": "创建订单；网页结算携带 quoteToken",
+        "operationId": "post_orders",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderCreate"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "订单"
+        ],
+        "summary": "按角色作用域查询订单",
+        "operationId": "get_orders",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/OrderStatus"
+            }
+          },
+          {
+            "name": "refundStatus",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "NONE",
+                "PENDING",
+                "SUCCESS",
+                "FAILED"
+              ]
+            }
+          },
+          {
+            "name": "orderNo",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "shopId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "startTime",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "endTime",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "-createTime",
+                "createTime"
+              ]
+            }
+          },
+          {
+            "name": "statusGroup",
+            "in": "query",
+            "required": false,
+            "description": "进行中状态组，包含待接单、制作中、待配送和配送中；不能与 status 同时使用。",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "IN_PROGRESS"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderPage"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orders/{orderNo}": {
+      "get": {
+        "tags": [
+          "订单"
+        ],
+        "summary": "订单详情",
+        "operationId": "get_orders_orderNo",
+        "parameters": [
+          {
+            "name": "orderNo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orders/{orderNo}/pay": {
+      "post": {
+        "tags": [
+          "订单"
+        ],
+        "summary": "模拟支付",
+        "operationId": "post_orders_orderNo_pay",
+        "parameters": [
+          {
+            "name": "orderNo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orders/{orderNo}/accept": {
+      "post": {
+        "tags": [
+          "订单"
+        ],
+        "summary": "商家接单",
+        "operationId": "post_orders_orderNo_accept",
+        "parameters": [
+          {
+            "name": "orderNo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orders/{orderNo}/complete-cooking": {
+      "post": {
+        "tags": [
+          "订单"
+        ],
+        "summary": "制作完成",
+        "operationId": "post_orders_orderNo_complete_cooking",
+        "parameters": [
+          {
+            "name": "orderNo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orders/{orderNo}/cancel": {
+      "post": {
+        "tags": [
+          "订单"
+        ],
+        "summary": "取消订单，商家和管理员必须提供原因",
+        "operationId": "post_orders_orderNo_cancel",
+        "parameters": [
+          {
+            "name": "orderNo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reason"
+              }
+            }
+          }
+        },
+        "description": " 使用 reasonCode + note 记录原因；OTHER 必须补充说明。取消与来源/操作人快照同事务写入。配送失败立即取消并自动全额退款，无审核步骤。"
+      }
+    },
+    "/orders/{orderNo}/dispatch": {
+      "post": {
+        "tags": [
+          "配送"
+        ],
+        "summary": "派单",
+        "operationId": "post_orders_orderNo_dispatch",
+        "parameters": [
+          {
+            "name": "orderNo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Dispatch"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orders/{orderNo}/refund/retry": {
+      "post": {
+        "tags": [
+          "退款"
+        ],
+        "summary": "管理员重试失败退款",
+        "operationId": "post_orders_orderNo_refund_retry",
+        "parameters": [
+          {
+            "name": "orderNo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/couriers": {
+      "get": {
+        "tags": [
+          "配送"
+        ],
+        "summary": "已启用的配送员",
+        "operationId": "get_couriers",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/User"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me/delivery-tasks": {
+      "get": {
+        "tags": [
+          "配送"
+        ],
+        "summary": "本人配送任务",
+        "operationId": "get_me_delivery_tasks",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ASSIGNED",
+                "DELIVERING",
+                "COMPLETED",
+                "FAILED"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskPage"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/delivery-tasks/{taskId}/pickup": {
+      "post": {
+        "tags": [
+          "配送"
+        ],
+        "summary": "确认取餐",
+        "operationId": "post_delivery_tasks_taskId_pickup",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/delivery-tasks/{taskId}/deliver": {
+      "post": {
+        "tags": [
+          "配送"
+        ],
+        "summary": "确认送达",
+        "operationId": "post_delivery_tasks_taskId_deliver",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/delivery-tasks/{taskId}/fail": {
+      "post": {
+        "tags": [
+          "配送"
+        ],
+        "summary": "报告配送失败并取消退款",
+        "operationId": "post_delivery_tasks_taskId_fail",
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RequiredReason"
+              }
+            }
+          }
+        },
+        "description": " 使用 reasonCode + note 记录原因；OTHER 必须补充说明。取消与来源/操作人快照同事务写入。配送失败立即取消并自动全额退款，无审核步骤。"
+      }
+    },
+    "/shops/{shopId}/stats/turnover": {
+      "get": {
+        "tags": [
+          "统计"
+        ],
+        "summary": "本店营业额",
+        "operationId": "get_shops_shopId_stats_turnover",
+        "parameters": [
+          {
+            "name": "shopId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "startTime",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "endTime",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "granularity",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "DAY",
+                "MONTH"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Stats"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stats/overview": {
+      "get": {
+        "tags": [
+          "统计"
+        ],
+        "summary": "管理员全局概览",
+        "operationId": "get_stats_overview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Overview"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/logs": {
+      "get": {
+        "tags": [
+          "审计"
+        ],
+        "summary": "操作日志，含 SYSTEM",
+        "operationId": "get_logs",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "operatorId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "operationType",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "targetType",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "startTime",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "endTime",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LogPage"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orders/summary": {
+      "get": {
+        "tags": [
+          "订单"
+        ],
+        "summary": "按角色作用域统计全部订单分类数量",
+        "operationId": "get_orders_summary",
+        "description": "顾客仅本人、商家仅本店、管理员全部；不接受筛选和分页参数。pendingDispatch 仅统计待配送且尚未创建配送任务的订单。配送员无权访问。",
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderSummary"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "错误，按实际 HTTP 状态码返回",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "Role": {
+        "type": "string",
+        "enum": [
+          "CUSTOMER",
+          "MERCHANT",
+          "COURIER",
+          "ADMIN"
+        ]
+      },
+      "OrderStatus": {
+        "type": "string",
+        "enum": [
+          "PENDING_PAYMENT",
+          "PENDING_ACCEPT",
+          "COOKING",
+          "PENDING_DELIVERY",
+          "DELIVERING",
+          "COMPLETED",
+          "CANCELLED"
+        ]
+      },
+      "User": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "username": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "role": {
+            "$ref": "#/components/schemas/Role"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ENABLED",
+              "DISABLED"
+            ]
+          },
+          "shopId": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "createTime": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "username",
+          "phone",
+          "role",
+          "status",
+          "shopId",
+          "createTime"
+        ]
+      },
+      "Shop": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "merchantId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string",
+            "nullable": true
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OPEN",
+              "CLOSED"
+            ]
+          },
+          "longitude": {
+            "type": "number",
+            "nullable": true
+          },
+          "latitude": {
+            "type": "number",
+            "nullable": true
+          },
+          "deliveryRangeKm": {
+            "type": "number",
+            "nullable": true
+          },
+          "createTime": {
+            "type": "string"
+          },
+          "coverImageUrl": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true,
+            "description": "从本店上架且图片地址非空的菜品中随机选取的封面；无候选图片时为 null，由前端使用默认图。每次查询可不同，不持久化。"
+          }
+        },
+        "required": [
+          "id",
+          "merchantId",
+          "name",
+          "address",
+          "phone",
+          "status",
+          "longitude",
+          "latitude",
+          "deliveryRangeKm",
+          "createTime",
+          "coverImageUrl"
+        ]
+      },
+      "Dish": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "shopId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number"
+          },
+          "stock": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "tastes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "onSale": {
+            "type": "boolean"
+          },
+          "soldOut": {
+            "type": "boolean"
+          },
+          "imageUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "createTime": {
+            "type": "string"
+          },
+          "updateTime": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "shopId",
+          "name",
+          "category",
+          "price",
+          "stock",
+          "tastes",
+          "onSale",
+          "soldOut",
+          "imageUrl",
+          "createTime",
+          "updateTime"
+        ]
+      },
+      "CartItem": {
+        "type": "object",
+        "properties": {
+          "dishId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "shopId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "dishName": {
+            "type": "string"
+          },
+          "taste": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "unitPrice": {
+            "type": "number"
+          },
+          "subtotal": {
+            "type": "number"
+          },
+          "stock": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "onSale": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "dishId",
+          "shopId",
+          "dishName",
+          "taste",
+          "quantity",
+          "unitPrice",
+          "subtotal",
+          "stock",
+          "onSale"
+        ]
+      },
+      "Address": {
+        "type": "object",
+        "properties": {
+          "receiverName": {
+            "type": "string"
+          },
+          "receiverPhone": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "longitude": {
+            "type": "number",
+            "nullable": true,
+            "description": "内部坐标快照，顾客下单不填写；演示版由店铺坐标补齐"
+          },
+          "latitude": {
+            "type": "number",
+            "nullable": true,
+            "description": "内部坐标快照，顾客下单不填写；演示版由店铺坐标补齐"
+          }
+        },
+        "required": [
+          "receiverName",
+          "receiverPhone",
+          "detail"
+        ]
+      },
+      "OrderItem": {
+        "type": "object",
+        "properties": {
+          "dishId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "dishName": {
+            "type": "string"
+          },
+          "taste": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "unitPrice": {
+            "type": "number"
+          },
+          "subtotal": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "dishId",
+          "dishName",
+          "taste",
+          "quantity",
+          "unitPrice",
+          "subtotal"
+        ]
+      },
+      "Order": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "orderNo": {
+            "type": "string"
+          },
+          "shopId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "shopName": {
+            "type": "string"
+          },
+          "customerId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "customerName": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/OrderStatus"
+          },
+          "itemsAmount": {
+            "type": "number"
+          },
+          "deliveryFee": {
+            "type": "number"
+          },
+          "amountDue": {
+            "type": "number"
+          },
+          "address": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "remark": {
+            "type": "string",
+            "nullable": true
+          },
+          "refundStatus": {
+            "type": "string",
+            "enum": [
+              "NONE",
+              "PENDING",
+              "SUCCESS",
+              "FAILED"
+            ]
+          },
+          "refundAmount": {
+            "type": "number"
+          },
+          "refundReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "cancelReason": {
+            "type": "string",
+            "nullable": true,
+            "description": "兼容字段：原因标签与补充说明拼接；历史数据保留原文。"
+          },
+          "createTime": {
+            "type": "string"
+          },
+          "payTime": {
+            "type": "string",
+            "nullable": true
+          },
+          "finishTime": {
+            "type": "string",
+            "nullable": true
+          },
+          "cancelTime": {
+            "type": "string",
+            "nullable": true
+          },
+          "refundTime": {
+            "type": "string",
+            "nullable": true
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderItem"
+            },
+            "description": "订单明细历史快照，列表按当前页批量读取，详情返回同一结构。名称、价格和口味不随菜品编辑而改变。"
+          },
+          "deliveryTaskId": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "cancelSource": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "CUSTOMER_CANCELLED",
+              "MERCHANT_REJECTED",
+              "MERCHANT_CANCELLED",
+              "DELIVERY_FAILED",
+              "PAYMENT_TIMEOUT",
+              "ACCEPT_TIMEOUT",
+              "PLATFORM_CANCELLED",
+              null
+            ],
+            "description": "服务端判定的取消来源。历史订单可能为 null。"
+          },
+          "cancelActorId": {
+            "type": "integer",
+            "nullable": true,
+            "description": "触发操作人 ID；系统或顾客端返回 null。"
+          },
+          "cancelActorRole": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "CUSTOMER",
+              "MERCHANT",
+              "COURIER",
+              "ADMIN",
+              "SYSTEM",
+              null
+            ]
+          },
+          "cancelActorName": {
+            "type": "string",
+            "nullable": true,
+            "description": "触发操作人用户名快照；顾客端返回 null，使用角色名称展示。"
+          },
+          "cancelReasonCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "cancelReasonLabel": {
+            "type": "string",
+            "nullable": true
+          },
+          "cancelNote": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "orderNo",
+          "shopId",
+          "shopName",
+          "customerId",
+          "customerName",
+          "status",
+          "itemsAmount",
+          "deliveryFee",
+          "amountDue",
+          "address",
+          "remark",
+          "refundStatus",
+          "refundAmount",
+          "refundReason",
+          "cancelReason",
+          "createTime",
+          "payTime",
+          "finishTime",
+          "cancelTime",
+          "refundTime",
+          "items",
+          "deliveryTaskId",
+          "cancelSource",
+          "cancelActorId",
+          "cancelActorRole",
+          "cancelActorName",
+          "cancelReasonCode",
+          "cancelReasonLabel",
+          "cancelNote"
+        ]
+      },
+      "Task": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "orderId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "orderNo": {
+            "type": "string"
+          },
+          "courierId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "courierName": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ASSIGNED",
+              "DELIVERING",
+              "COMPLETED",
+              "FAILED"
+            ]
+          },
+          "shopId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "shopName": {
+            "type": "string"
+          },
+          "shopAddress": {
+            "type": "string"
+          },
+          "shopPhone": {
+            "type": "string"
+          },
+          "receiverName": {
+            "type": "string"
+          },
+          "receiverPhone": {
+            "type": "string"
+          },
+          "deliveryAddress": {
+            "type": "string"
+          },
+          "amountDue": {
+            "type": "number"
+          },
+          "assignTime": {
+            "type": "string"
+          },
+          "pickupTime": {
+            "type": "string",
+            "nullable": true
+          },
+          "deliverTime": {
+            "type": "string",
+            "nullable": true
+          },
+          "failReason": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "orderId",
+          "orderNo",
+          "courierId",
+          "courierName",
+          "status",
+          "shopId",
+          "shopName",
+          "shopAddress",
+          "shopPhone",
+          "receiverName",
+          "receiverPhone",
+          "deliveryAddress",
+          "amountDue",
+          "assignTime",
+          "pickupTime",
+          "deliverTime",
+          "failReason"
+        ]
+      },
+      "Quote": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CartItem"
+            }
+          },
+          "itemsAmount": {
+            "type": "number"
+          },
+          "deliveryFee": {
+            "type": "number"
+          },
+          "amountDue": {
+            "type": "number"
+          },
+          "quoteToken": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "items",
+          "itemsAmount",
+          "deliveryFee",
+          "amountDue",
+          "quoteToken",
+          "expiresAt"
+        ]
+      },
+      "Log": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "operatorId": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "operatorName": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "CUSTOMER",
+              "MERCHANT",
+              "COURIER",
+              "ADMIN",
+              "SYSTEM"
+            ]
+          },
+          "operationType": {
+            "type": "string"
+          },
+          "targetType": {
+            "type": "string"
+          },
+          "targetId": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string",
+            "nullable": true
+          },
+          "createTime": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "operatorId",
+          "operatorName",
+          "role",
+          "operationType",
+          "targetType",
+          "targetId",
+          "content",
+          "createTime"
+        ]
+      },
+      "Stats": {
+        "type": "object",
+        "properties": {
+          "startTime": {
+            "type": "string"
+          },
+          "endTime": {
+            "type": "string"
+          },
+          "granularity": {
+            "type": "string",
+            "enum": [
+              "DAY",
+              "MONTH"
+            ]
+          },
+          "totalAmount": {
+            "type": "number"
+          },
+          "orderCount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "refundAmount": {
+            "type": "number"
+          },
+          "refundCount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "breakdown": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "period": {
+                  "type": "string"
+                },
+                "amount": {
+                  "type": "number"
+                },
+                "orderCount": {
+                  "type": "integer",
+                  "format": "int64"
+                }
+              },
+              "required": [
+                "period",
+                "amount",
+                "orderCount"
+              ]
+            }
+          }
+        },
+        "required": [
+          "startTime",
+          "endTime",
+          "granularity",
+          "totalAmount",
+          "orderCount",
+          "refundAmount",
+          "refundCount",
+          "breakdown"
+        ]
+      },
+      "Overview": {
+        "type": "object",
+        "properties": {
+          "customerCount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "merchantCount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "courierCount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "orderCount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "completedOrderCount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "turnoverAmount": {
+            "type": "number"
+          },
+          "refundAmount": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "customerCount",
+          "merchantCount",
+          "courierCount",
+          "orderCount",
+          "completedOrderCount",
+          "turnoverAmount",
+          "refundAmount"
+        ]
+      },
+      "Problem": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "title",
+          "status",
+          "code",
+          "detail",
+          "instance"
+        ]
+      },
+      "UserPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/User"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ]
+      },
+      "ShopPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Shop"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ]
+      },
+      "DishPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Dish"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ]
+      },
+      "OrderPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Order"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ]
+      },
+      "TaskPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Task"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ]
+      },
+      "LogPage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Log"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "offset": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ]
+      },
+      "LoginRequest": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "username",
+          "password"
+        ]
+      },
+      "LoginResponse": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "string"
+          },
+          "user": {
+            "$ref": "#/components/schemas/User"
+          }
+        },
+        "required": [
+          "token",
+          "expiresAt",
+          "user"
+        ]
+      },
+      "RegisterRequest": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 32
+          },
+          "password": {
+            "type": "string",
+            "minLength": 6,
+            "maxLength": 32
+          },
+          "phone": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "username",
+          "password",
+          "phone"
+        ]
+      },
+      "UserCreate": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "MERCHANT",
+              "COURIER",
+              "ADMIN"
+            ]
+          },
+          "shopName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "username",
+          "password",
+          "phone",
+          "role"
+        ]
+      },
+      "UserPatch": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ENABLED",
+              "DISABLED"
+            ]
+          },
+          "password": {
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "PasswordChange": {
+        "type": "object",
+        "properties": {
+          "oldPassword": {
+            "type": "string"
+          },
+          "newPassword": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "oldPassword",
+          "newPassword"
+        ]
+      },
+      "ShopPatch": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string",
+            "nullable": true
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OPEN",
+              "CLOSED"
+            ]
+          },
+          "longitude": {
+            "type": "number",
+            "nullable": true
+          },
+          "latitude": {
+            "type": "number",
+            "nullable": true
+          },
+          "deliveryRangeKm": {
+            "type": "number",
+            "nullable": true
+          }
+        },
+        "required": []
+      },
+      "DishCreate": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number"
+          },
+          "stock": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "tastes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "imageUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "name",
+          "category",
+          "price",
+          "stock"
+        ]
+      },
+      "DishPatch": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "price": {
+            "type": "number"
+          },
+          "stockDelta": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "tastes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "imageUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "onSale": {
+            "type": "boolean"
+          }
+        },
+        "required": []
+      },
+      "CartReplace": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "dishId": {
+                  "type": "integer",
+                  "format": "int64"
+                },
+                "taste": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "dishId",
+                "taste",
+                "quantity"
+              ]
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "QuoteRequest": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "remark": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "address"
+        ]
+      },
+      "OrderCreate": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "$ref": "#/components/schemas/Address"
+          },
+          "remark": {
+            "type": "string",
+            "nullable": true
+          },
+          "quoteToken": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "address"
+        ]
+      },
+      "Reason": {
+        "type": "object",
+        "description": "推荐传 reasonCode 与 note，OTHER 必须有非空 note。原因码按当前操作角色校验。兼容旧请求 reason；来源及操作人由服务端生成。 顾客旧请求可省略 reason，商家/管理员旧请求必须填写 reason。",
+        "properties": {
+          "reasonCode": {
+            "type": "string",
+            "enum": [
+              "PLAN_CHANGED",
+              "WRONG_ADDRESS",
+              "REORDER",
+              "OUT_OF_STOCK",
+              "EQUIPMENT_FAILURE",
+              "CANNOT_FULFILL",
+              "UNREACHABLE_RECEIVER",
+              "ADDRESS_INACCESSIBLE",
+              "FOOD_DAMAGED",
+              "DELIVERY_BREAKDOWN",
+              "OTHER"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 500,
+            "deprecated": true
+          }
+        }
+      },
+      "RequiredReason": {
+        "type": "object",
+        "description": "推荐传 reasonCode 与 note，OTHER 必须有非空 note。原因码按当前操作角色校验。兼容旧请求 reason；来源及操作人由服务端生成。",
+        "properties": {
+          "reasonCode": {
+            "type": "string",
+            "enum": [
+              "PLAN_CHANGED",
+              "WRONG_ADDRESS",
+              "REORDER",
+              "OUT_OF_STOCK",
+              "EQUIPMENT_FAILURE",
+              "CANNOT_FULFILL",
+              "UNREACHABLE_RECEIVER",
+              "ADDRESS_INACCESSIBLE",
+              "FOOD_DAMAGED",
+              "DELIVERY_BREAKDOWN",
+              "OTHER"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 500,
+            "deprecated": true
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "reasonCode"
+            ]
+          },
+          {
+            "required": [
+              "reason"
+            ]
+          }
+        ]
+      },
+      "Dispatch": {
+        "type": "object",
+        "properties": {
+          "courierId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "required": [
+          "courierId"
+        ]
+      },
+      "OrderSummary": {
+        "type": "object",
+        "required": [
+          "total",
+          "pendingPayment",
+          "inProgress",
+          "completed",
+          "cancelled",
+          "pendingDispatch"
+        ],
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "pendingPayment": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "inProgress": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "completed": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "cancelled": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "pendingDispatch": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}

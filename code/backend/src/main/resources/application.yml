@@ -1,0 +1,18 @@
+server:
+  port: ${PORT:8080}
+spring:
+  application:
+    name: takeaway
+  jackson:
+    time-zone: Asia/Shanghai
+app:
+  database: ${DATABASE_PATH:data/takeaway.db}
+  seed-demo: ${SEED_DEMO:false}
+  jobs-enabled: ${JOBS_ENABLED:true}
+  token-secret: ${TOKEN_SECRET:}
+  refund-fail: ${REFUND_FAIL:false}
+  bootstrap-username: ${BOOTSTRAP_USERNAME:}
+  bootstrap-password: ${BOOTSTRAP_PASSWORD:}
+springdoc:
+  swagger-ui:
+    url: /openapi.json

@@ -1,0 +1,1 @@
+import{s}from"./index-Bc_jgAAo.js";import{p as l,ai as u}from"./vendor-BXv0LUGd.js";function d(t,o=1e4){let n,e=!1;async function r(a=!1){if(!(document.hidden||e)){e=!0;try{await t()}catch(i){a&&s(i)}finally{e=!1}}}return l(()=>{r(!0),n=setInterval(()=>{r()},o)}),u(()=>clearInterval(n)),r}export{d as u};
