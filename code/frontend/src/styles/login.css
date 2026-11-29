@@ -1,0 +1,343 @@
+/* Login-only palette. The application workspace keeps its shared campus theme. */
+.food-login {
+  background: linear-gradient(125deg, #14263c 0%, #1c334c 55%, #234852 100%);
+  isolation: isolate;
+}
+.login-food-scene {
+  position: absolute;
+  inset: 0 auto 0 38px;
+  width: min(420px, calc(50% - 290px));
+  display: flex;
+  align-items: center;
+  z-index: 0;
+}
+.scene-content {
+  width: 100%;
+  padding: 42px 0;
+}
+.scene-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #fff7ed;
+}
+.scene-brand-stamp {
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  color: #192e43;
+  background: #f3a56d;
+  border-radius: 18px 18px 18px 5px;
+  transform: rotate(-5deg);
+  box-shadow: 3px 4px 0 #0d1f31;
+}
+.scene-brand-stamp svg {
+  width: 36px;
+  height: 36px;
+}
+.scene-brand strong {
+  font-size: 39px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.scene-copy {
+  margin: 29px 0 22px;
+}
+.scene-copy h1 {
+  font-size: clamp(28px, 3.3vw, 48px);
+  line-height: 1.2;
+  color: #fff9ef;
+  margin: 0 0 15px;
+  letter-spacing: -1px;
+}
+.scene-copy p {
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 0;
+  color: #b9cbd3;
+}
+.food-collage {
+  position: relative;
+  padding: 0 25px 30px 0;
+}
+.food-photo-main {
+  position: relative;
+  height: clamp(210px, 24vw, 310px);
+  overflow: hidden;
+  border-radius: 23px;
+  border: 1px solid #ffffff2e;
+  box-shadow: 0 20px 35px #08152255;
+}
+.food-photo-main::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #132b3e00 45%, #132b3ec9 100%);
+}
+.food-photo-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: food-arrive 850ms ease-out both;
+}
+.food-photo-main > span {
+  position: absolute;
+  bottom: 19px;
+  left: 18px;
+  right: 12px;
+  z-index: 1;
+  font-size: 11px;
+  color: #fff5e9;
+}
+.food-photo-small {
+  position: absolute;
+  object-fit: cover;
+  width: 104px;
+  height: 100px;
+  border: 4px solid #f5eee4;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px #0c1d3266;
+}
+.food-photo-soup {
+  right: -4px;
+  top: -25px;
+  transform: rotate(9deg);
+}
+.food-photo-congee {
+  right: -9px;
+  bottom: 0;
+  transform: rotate(-7deg);
+}
+.scene-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 5px;
+}
+.scene-badges span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  color: #e0e9eb;
+  font-size: 11px;
+  background: #ffffff08;
+  border: 1px solid #9eb4bb40;
+  border-radius: 7px;
+}
+.login-side-photo {
+  position: absolute;
+  z-index: -1;
+  width: min(42vw, 620px);
+  height: 500px;
+  right: -170px;
+  bottom: -170px;
+  object-fit: cover;
+  border-radius: 48px;
+  opacity: 0.18;
+  transform: rotate(-14deg);
+  mask-image: linear-gradient(135deg, transparent, #000 65%);
+}
+.food-login .login-form {
+  padding: 35px 22px;
+}
+.food-login .form-inner {
+  max-width: 430px;
+  padding: 31px 33px 25px;
+  border: 1px solid #e3e7e7;
+  border-radius: 20px;
+  box-shadow:
+    0 25px 75px #07152665,
+    0 0 0 6px #ffffff06;
+}
+.food-login .login-card-brand {
+  font-size: 19px;
+  margin-bottom: 22px;
+}
+.food-login .login-card-brand > span {
+  width: 35px;
+  height: 35px;
+  color: #203047;
+  background: #ffdec4;
+  border: 1px solid #f0be99;
+  border-radius: 11px 11px 11px 4px;
+}
+.food-login .form-inner h2 {
+  font-size: 28px;
+}
+.food-login .form-inner > .muted {
+  font-size: 12px;
+  margin-bottom: 24px;
+}
+.food-login .el-form {
+  margin-top: 24px;
+}
+.food-login :deep(.el-form-item) {
+  margin-bottom: 21px;
+}
+.food-login :deep(.el-input__wrapper) {
+  min-height: 46px;
+  border-radius: 9px;
+  box-shadow: 0 0 0 1px #b9c8cf inset;
+}
+.food-login :deep(.el-input__wrapper.is-focus) {
+  box-shadow: 0 0 0 2px #b66531 inset;
+}
+.food-login :deep(.el-button--primary) {
+  color: #203047;
+  background: #f39a59;
+  border: 1px solid #df8849;
+  border-radius: 9px;
+  box-shadow: 0 4px 0 #b95c2d;
+  font-size: 15px;
+  font-weight: 750;
+}
+.food-login :deep(.el-button--primary:not(.is-disabled):hover) {
+  background: #ffae70;
+  border-color: #e49659;
+  color: #203047;
+}
+.food-login :deep(.el-button--primary:not(.is-disabled):active) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #b95c2d;
+}
+.food-login .register-link {
+  margin-top: 23px;
+}
+.food-login .register-link a {
+  color: #9b5128;
+}
+.food-login .form-inner > .fine-print {
+  margin-top: 23px;
+  margin-bottom: 0;
+  font-size: 11px;
+  color: #788996;
+}
+.food-login .login-demo-note {
+  padding-top: 15px;
+  margin: 17px 0 0;
+  border-top: 1px solid #e9edef;
+  text-align: center;
+  font-size: 10px;
+  color: #79878f;
+}
+@keyframes food-arrive {
+  from {
+    opacity: 0.45;
+    transform: scale(1.05);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (min-width: 1650px) {
+  .login-food-scene {
+    left: max(55px, calc(50% - 760px));
+  }
+}
+@media (max-width: 1199px) {
+  .login-food-scene {
+    inset-inline-start: 25px;
+    width: calc(50% - 265px);
+  }
+  .scene-brand {
+    gap: 9px;
+  }
+  .scene-brand strong {
+    font-size: 31px;
+  }
+  .scene-brand-stamp {
+    width: 45px;
+    height: 45px;
+    border-radius: 14px 14px 14px 4px;
+  }
+  .scene-brand-stamp svg {
+    width: 29px;
+    height: 29px;
+  }
+  .food-photo-small {
+    width: 82px;
+    height: 82px;
+  }
+  .food-collage {
+    padding-right: 17px;
+  }
+  .food-photo-main > span {
+    font-size: 10px;
+    left: 12px;
+  }
+}
+@media (max-width: 999px) {
+  .login-food-scene {
+    inset: 0;
+    width: 100%;
+    display: block;
+  }
+  .scene-content {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+  }
+  .scene-brand,
+  .scene-copy,
+  .scene-badges {
+    display: none;
+  }
+  .food-collage {
+    position: absolute;
+    top: -75px;
+    left: -105px;
+    width: 440px;
+    transform: rotate(-12deg);
+    opacity: 0.24;
+  }
+  .food-photo-main {
+    height: 330px;
+  }
+  .food-photo-main > span,
+  .food-photo-small {
+    display: none;
+  }
+  .login-side-photo {
+    width: 480px;
+    opacity: 0.22;
+  }
+}
+@media (max-width: 480px) {
+  .food-login .login-form {
+    padding: 25px 20px;
+  }
+  .food-login .form-inner {
+    padding: 28px 23px 23px;
+  }
+  .food-login .login-card-brand {
+    font-size: 18px;
+    margin-bottom: 23px;
+  }
+  .food-login .form-inner h2 {
+    font-size: 26px;
+  }
+  .food-login .form-inner > .muted {
+    font-size: 11px;
+  }
+  .food-collage {
+    top: -90px;
+    left: -150px;
+    width: 430px;
+  }
+  .login-side-photo {
+    right: -250px;
+    bottom: -160px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .food-photo-main img {
+    animation: none;
+  }
+  .food-login :deep(.el-button) {
+    transition: none;
+  }
+}

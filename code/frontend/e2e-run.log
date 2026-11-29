@@ -1,0 +1,19 @@
+
+> snx-takeaway-web@1.0.0 test:e2e
+> playwright test
+
+[WebServer] (node:19608) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 1 worker
+
+(node:31064) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\e2e\flows.spec.ts:20:1 › four roles complete an order through real pages (6.2s)
+  ok 2 tests\e2e\flows.spec.ts:75:1 › paid cancellation returns inventory and shows successful refund (2.5s)
+  ok 3 tests\e2e\flows.spec.ts:126:1 › mobile layout and role guard (642ms)
+  ok 4 tests\e2e\flows.spec.ts:136:1 › merchant manages dish, stock and shop form (2.1s)
+  ok 5 tests\e2e\flows.spec.ts:152:1 › all role pages load without runtime errors (4.1s)
+  ok 6 tests\e2e\flows.spec.ts:181:1 › registration and administrator account creation (2.3s)
+
+  6 passed (25.6s)

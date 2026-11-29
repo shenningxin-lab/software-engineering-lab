@@ -1,0 +1,149 @@
+.food-register {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(125deg, #14263c 0%, #1c334c 55%, #234852 100%);
+}
+.register-scene {
+  position: absolute;
+  left: 35px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(420px, calc(50% - 290px));
+  z-index: -1;
+  color: #fff9ef;
+}
+.register-scene-brand {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+}
+.register-scene-brand > span {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  background: #f3a56d;
+  color: #203047;
+  border-radius: 17px 17px 17px 5px;
+  transform: rotate(-5deg);
+}
+.register-scene-brand svg {
+  width: 35px;
+  height: 35px;
+}
+.register-scene-brand strong {
+  font-size: 38px;
+  font-weight: 800;
+}
+.register-scene-title {
+  font-size: clamp(24px, 2.4vw, 35px);
+  font-weight: 750;
+  line-height: 1.45;
+  margin: 30px 0 13px;
+}
+.register-scene-copy {
+  color: #b9cbd3;
+  font-size: 12px;
+  margin-bottom: 27px;
+}
+.register-main-photo {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border: 1px solid #ffffff26;
+  border-radius: 23px;
+  box-shadow: 0 20px 35px #08152255;
+}
+.register-side-photo {
+  position: absolute;
+  z-index: -1;
+  right: -170px;
+  bottom: -170px;
+  width: min(42vw, 620px);
+  height: 500px;
+  object-fit: cover;
+  border-radius: 48px;
+  opacity: 0.18;
+  transform: rotate(-14deg);
+  mask-image: linear-gradient(135deg, transparent, #000 65%);
+}
+.food-register > .register-card {
+  position: relative;
+  width: 430px;
+  max-width: 100%;
+  padding: 28px 33px 33px;
+  border: 1px solid #e3e7e7;
+  border-radius: 20px;
+  box-shadow:
+    0 25px 75px #07152665,
+    0 0 0 6px #ffffff06;
+  background: #fff;
+}
+.register-card > a {
+  color: #677e8e;
+  font-size: 12px;
+}
+.register-card-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 20px 0;
+  font-size: 19px;
+  font-weight: 750;
+}
+.register-card-brand > span {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  background: #ffdec4;
+  color: #203047;
+  border: 1px solid #f0be99;
+  border-radius: 11px 11px 11px 4px;
+}
+.register-card-brand svg {
+  width: 25px;
+  height: 25px;
+}
+.register-card h1 {
+  text-align: center;
+  font-size: 27px;
+}
+.register-card > .muted {
+  text-align: center;
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+.register-card :deep(.el-input__wrapper) {
+  min-height: 44px;
+  box-shadow: 0 0 0 1px #b9c8cf inset;
+}
+.register-card :deep(.el-input__wrapper.is-focus) {
+  box-shadow: 0 0 0 2px #b66531 inset;
+}
+.register-card :deep(.el-button--primary) {
+  height: 46px;
+  color: #203047;
+  background: #f39a59;
+  border: 1px solid #df8849;
+  border-radius: 9px;
+  box-shadow: 0 4px 0 #b95c2d;
+  font-size: 15px;
+  font-weight: 750;
+}
+.register-card :deep(.el-button--primary:not(.is-disabled):hover) {
+  background: #ffae70;
+  color: #203047;
+  border-color: #e49659;
+}
+.register-card :deep(.el-button--primary:not(.is-disabled):active) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #b95c2d;
+}
+@media (min-width: 1650px) {
+  .register-scene {
+    left: max(55px, calc(50% - 760px));
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "snx-takeaway-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vue-tsc --noEmit && vite build",
+    "test:e2e": "playwright test",
+    "generate:types": "openapi-typescript ../contracts/openapi.yaml -o src/api/generated/schema.d.ts",
+    "format": "prettier --write src tests *.ts *.json",
+    "test:ui": "playwright test --config playwright.ui.config.ts"
+  },
+  "dependencies": {
+    "element-plus": "^2.11.7",
+    "lucide-vue-next": "^0.468.0",
+    "pinia": "^3.0.3",
+    "vue": "^3.5.22",
+    "vue-router": "^4.6.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^24.10.0",
+    "@vitejs/plugin-vue": "^6.0.2",
+    "openapi-typescript": "^7.10.1",
+    "prettier": "^3.10.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.2",
+    "vue-tsc": "^3.1.4"
+  }
+}

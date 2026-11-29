@@ -1,0 +1,73 @@
+
+> snx-takeaway-web@1.0.0 dev
+> vite --host 127.0.0.1
+
+
+  VITE v7.3.8  ready in 414 ms
+
+  ➜  Local:   http://127.0.0.1:5173/
+06:25:23 [vite] (client) hmr update /src/App.vue
+06:25:23 [vite] (client) hmr update /src/views/auth/Login.vue
+06:25:23 [vite] (client) hmr update /src/views/merchant/Dishes.vue
+06:25:49 [vite] (client) page reload playwright-report/index.html
+06:25:49 [vite] (client) page reload playwright-report/trace/index.html
+06:25:49 [vite] (client) page reload playwright-report/trace/snapshot.html
+06:25:49 [vite] (client) page reload playwright-report/index.html
+06:25:49 [vite] (client) page reload playwright-report/trace/uiMode.html
+06:25:49 [vite] (client) page reload playwright-report/trace/uiMode.html
+06:26:08 [vite] (client) hmr update /src/components/OrdersTable.vue
+06:26:08 [vite] (client) hmr update /src/App.vue
+06:26:32 [vite] (client) hmr update /src/views/merchant/Dishes.vue
+06:26:56 [vite] (client) page reload playwright-report/index.html
+06:26:56 [vite] (client) page reload playwright-report/trace/index.html
+06:26:56 [vite] (client) page reload playwright-report/trace/snapshot.html
+06:26:56 [vite] (client) page reload playwright-report/trace/uiMode.html
+06:28:31 [vite] (client) hmr update /src/components/OrderDetail.vue
+06:29:15 [vite] (client) page reload src/router/index.ts
+06:29:15 [vite] (client) hmr update /src/views/merchant/Workbench.vue, /src/components/OrdersTable.vue, /src/views/courier/Tasks.vue, /src/views/merchant/Dispatch.vue
+06:29:15 [vite] (client) hmr update /src/styles/global.css
+06:29:15 [vite] (client) hmr update /src/views/merchant/Dispatch.vue
+06:29:15 [vite] (client) hmr update /src/layouts/AppLayout.vue
+06:30:05 [vite] (client) page reload src/api/client.ts
+06:30:05 [vite] (client) page reload src/api/services.ts
+06:30:05 [vite] (client) hmr update /src/components/OrderDetail.vue
+06:30:05 [vite] (client) hmr update /src/App.vue
+06:30:06 [vite] (client) hmr update /src/components/CartPanel.vue
+06:30:06 [vite] (client) hmr update /src/components/DishArt.vue
+06:30:06 [vite] (client) hmr update /src/components/EmptyState.vue
+06:30:06 [vite] (client) hmr update /src/components/OrderDetail.vue
+06:30:06 [vite] (client) hmr update /src/components/OrdersTable.vue
+06:30:06 [vite] (client) hmr update /src/views/merchant/Workbench.vue, /src/components/OrdersTable.vue, /src/views/courier/Tasks.vue, /src/views/merchant/Dispatch.vue
+06:30:06 [vite] (client) hmr update /src/components/StatusBadge.vue
+06:30:06 [vite] (client) page reload src/main.ts
+06:30:06 [vite] (client) hmr update /src/layouts/AppLayout.vue
+06:30:06 [vite] (client) page reload src/router/index.ts
+06:30:06 [vite] (client) page reload src/stores/auth.ts
+06:30:06 [vite] (client) hmr update /src/views/customer/Menu.vue, /src/components/CartPanel.vue, /src/views/customer/Checkout.vue
+06:30:06 [vite] (client) hmr update /src/styles/global.css
+06:30:06 [vite] (client) hmr update /src/views/merchant/Workbench.vue, /src/components/OrderDetail.vue, /src/components/StatusBadge.vue, /src/views/merchant/Dishes.vue, /src/components/OrdersTable.vue, /src/views/courier/Tasks.vue, /src/layouts/AppLayout.vue, /src/views/customer/Menu.vue, /src/components/CartPanel.vue, /src/views/customer/Checkout.vue, /src/views/merchant/Dispatch.vue, /src/views/admin/Orders.vue
+06:30:06 [vite] (client) hmr update /src/views/admin/Orders.vue
+06:30:06 [vite] (client) hmr update /src/views/auth/Login.vue
+06:30:06 [vite] (client) hmr update /src/views/courier/Tasks.vue
+06:30:06 [vite] (client) hmr update /src/views/customer/Checkout.vue
+06:30:06 [vite] (client) hmr update /src/views/customer/Menu.vue
+06:30:06 [vite] (client) hmr update /src/views/customer/Orders.vue
+06:30:06 [vite] (client) hmr update /src/views/customer/ShopList.vue
+06:30:06 [vite] (client) hmr update /src/views/merchant/Dishes.vue
+06:30:06 [vite] (client) hmr update /src/views/merchant/Dispatch.vue
+06:30:06 [vite] (client) hmr update /src/views/merchant/ShopSettings.vue
+06:30:06 [vite] (client) hmr update /src/views/merchant/Workbench.vue
+06:30:06 [vite] vite.config.ts changed, restarting server...
+06:30:06 [vite] changed tsconfig file detected: C:/Users/16348/Desktop/se/snx-se/frontend/tsconfig.json - Clearing cache and forcing full-reload to ensure TypeScript is compiled with updated config values.
+06:30:06 [vite] (client) Re-optimizing dependencies because lockfile has changed
+06:30:06 [vite] server restarted.
+06:31:48 [vite] vite.config.ts changed, restarting server...
+06:31:48 [vite] server restarted.
+06:32:54 [vite] vite.config.ts changed, restarting server...
+06:32:54 [vite] server restarted.
+06:32:55 [vite] vite.config.ts changed, restarting server...
+06:32:55 [vite] server restarted.
+06:33:54 [vite] vite.config.ts changed, restarting server...
+06:33:54 [vite] server restarted.
+06:33:55 [vite] vite.config.ts changed, restarting server...
+06:33:55 [vite] server restarted.
