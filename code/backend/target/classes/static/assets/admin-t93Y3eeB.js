@@ -1,0 +1,1 @@
+import{b as e,q as o,c as t}from"./index-CLGya6cV.js";const u={users:(s={})=>e(`/users?${o(s)}`),createUser:s=>e("/users",{method:"POST",body:t(s)}),updateUser:(s,r)=>e(`/users/${s}`,{method:"PATCH",body:t(r)}),overview:()=>e("/stats/overview"),logs:(s={})=>e(`/logs?${o(s)}`),turnover:(s,r={})=>e(`/shops/${s}/stats/turnover?${o(r)}`)};export{u as a};

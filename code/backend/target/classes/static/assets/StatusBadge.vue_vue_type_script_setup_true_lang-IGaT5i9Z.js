@@ -1,0 +1,1 @@
+import{l as a}from"./index-CEvN8HEY.js";import{J as t,V as e,W as n,$ as o,a9 as r,l}from"./vendor-C9_aviq_.js";const p=t({__name:"StatusBadge",props:{status:{}},setup(s){return(u,c)=>(e(),n("span",{class:o(["status",s.status.toLowerCase()])},r(l(a)[s.status]??s.status),3))}});export{p as _};

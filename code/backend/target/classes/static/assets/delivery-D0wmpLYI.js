@@ -1,0 +1,1 @@
+import{b as e,c as r,q as d}from"./index-CEvN8HEY.js";const t={couriers:()=>e("/couriers"),tasks:(s={})=>e(`/me/delivery-tasks?${d(s)}`),action:(s,i,o)=>e(`/delivery-tasks/${s}/${i}`,{method:"POST",body:o===void 0?void 0:r(o)})};export{t as d};

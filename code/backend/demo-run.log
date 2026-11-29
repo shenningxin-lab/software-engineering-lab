@@ -1,0 +1,26 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.7)
+
+2026-11-22T21:52:39.495+08:00  INFO 43192 --- [takeaway] [           main] com.snx.takeaway.TakeawayApplication     : Starting TakeawayApplication v1.0.0 using Java 24.0.1 with PID 43192 (C:\Users\16348\Desktop\se\snx-se\backend\target\takeaway-1.0.0.jar started by 16348 in C:\Users\16348\Desktop\se\snx-se\backend)
+2026-11-22T21:52:39.497+08:00  INFO 43192 --- [takeaway] [           main] com.snx.takeaway.TakeawayApplication     : The following 1 profile is active: "demo"
+2026-11-22T21:52:40.630+08:00  INFO 43192 --- [takeaway] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-11-22T21:52:40.644+08:00  INFO 43192 --- [takeaway] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-22T21:52:40.644+08:00  INFO 43192 --- [takeaway] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.48]
+2026-11-22T21:52:40.673+08:00  INFO 43192 --- [takeaway] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-11-22T21:52:40.674+08:00  INFO 43192 --- [takeaway] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1140 ms
+2026-11-22T21:52:40.791+08:00  INFO 43192 --- [takeaway] [           main] o.s.boot.web.servlet.RegistrationBean    : Filter disableDuplicate was not registered (disabled)
+2026-11-22T21:52:41.247+08:00  INFO 43192 --- [takeaway] [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-11-22T21:52:41.612+08:00  INFO 43192 --- [takeaway] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-11-22T21:52:41.642+08:00  INFO 43192 --- [takeaway] [           main] com.snx.takeaway.TakeawayApplication     : Started TakeawayApplication in 2.533 seconds (process running for 2.885)
+2026-11-22T21:52:41.860+08:00  WARN 43192 --- [takeaway] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-22T21:52:41.861+08:00  WARN 43192 --- [takeaway] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-11-22T21:52:41.938+08:00  INFO 43192 --- [takeaway] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-22T21:52:41.939+08:00  INFO 43192 --- [takeaway] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-22T21:52:41.939+08:00  INFO 43192 --- [takeaway] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
