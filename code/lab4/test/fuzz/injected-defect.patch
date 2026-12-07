@@ -1,0 +1,11 @@
+--- a/backend/src/main/java/com/snx/takeaway/common/Inputs.java
++++ b/backend/src/main/java/com/snx/takeaway/common/Inputs.java
+@@ -61,7 +61,7 @@
+ 
+   @SuppressWarnings("unchecked")
+   public static List<Map<String, Object>> items(Map<String, ?> b) {
+-    if (!(b.get("items") instanceof List<?> l) || l.stream().anyMatch(x -> !(x instanceof Map)))
++    if (!(b.get("items") instanceof List<?> l))
+       throw BusinessException.bad("items 必须为数组");
+     return (List<Map<String, Object>>) l;
+   }

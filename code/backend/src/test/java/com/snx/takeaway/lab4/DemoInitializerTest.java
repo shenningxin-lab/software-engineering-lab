@@ -1,4 +1,4 @@
-package com.snx.takeaway;
+package com.snx.takeaway.lab4;
 
 import static org.junit.jupiter.api.Assertions.*;
 

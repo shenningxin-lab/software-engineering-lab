@@ -1,0 +1,17 @@
+backend/target/
+backend/data/
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+*.log
+.env
+backend/tools/
+artifacts/
+backend/src/main/resources/static/assets/
+backend/src/main/resources/static/index.html
+
+backend/src/main/resources/static/dishes/
+backend/src/main/resources/static/images/
+backend/.cifuzz-corpus/
+lab4/tmp/
