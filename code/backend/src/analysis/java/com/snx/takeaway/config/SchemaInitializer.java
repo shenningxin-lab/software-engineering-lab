@@ -9,9 +9,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class SchemaInitializer {
   public SchemaInitializer(DataSource ds) throws Exception {
-    {
-      var c = ds.getConnection();
-      var s = c.createStatement();
+    try (var c = ds.getConnection();
+        var s = c.createStatement()) {
       s.executeUpdate("CREATE TABLE IF NOT EXISTS schema_versions(version INTEGER PRIMARY KEY)");
       String[] files = {
         "V001__create_tables.sql", "V002__insert_defaults.sql", "V003__cancellation_metadata.sql"

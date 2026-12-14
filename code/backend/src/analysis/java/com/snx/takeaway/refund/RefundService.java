@@ -45,10 +45,9 @@ public class RefundService {
         });
   }
 
-  public void process() {
+  public synchronized void process() {
     for (var order : orders.pendingRefunds()) {
       long id = Db.n(order, "id");
-      synchronized (Long.valueOf(id)) {
       if (nextAttempt.getOrDefault(id, 0L) > clock.millis()) continue;
       boolean ok;
       try {
@@ -79,7 +78,6 @@ public class RefundService {
                   exhausted ? "自动重试耗尽" : "退款失败，等待自动重试");
             }
           });
-      }
     }
   }
 }

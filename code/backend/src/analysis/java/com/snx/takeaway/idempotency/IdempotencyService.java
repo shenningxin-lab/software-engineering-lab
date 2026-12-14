@@ -24,7 +24,7 @@ public class IdempotencyService {
       String scope, Object request, Supplier<Object> snapshot, Supplier<Object> work) {
     String normalized = json.write(normalize(request));
     var row = repo.find(scope, clock.millis());
-    if (row == null) {
+    if (row != null) {
       if (!normalized.equals(row.get("request_json")))
         throw new BusinessException(409, "IDEMPOTENCY_CONFLICT", "同一幂等键的请求参数不能更改");
       return json.read((String) row.get("response_json"));
